@@ -1,50 +1,51 @@
-import { Star } from "lucide-react";
+import { Star, Quote } from "lucide-react";
 
 const testimonials = [
   {
-    name: "Sarah Mitchell",
-    role: "CEO, TechVentures",
-    comment: "ApexCorp transformed our digital infrastructure. Revenue grew 40% in the first year. Their team is exceptional.",
-    avatar: "SM",
+    name: "David Kim",
+    role: "CTO, FinTrack",
+    comment: "TechNova delivered our analytics dashboard 2 weeks ahead of schedule. Their React expertise is unmatched. We've seen a 3x improvement in our data processing workflows.",
+    avatar: "DK",
   },
   {
-    name: "James Rodriguez",
-    role: "COO, GlobalRetail",
-    comment: "The strategic insights we received were game-changing. They truly understand what it takes to scale a business.",
-    avatar: "JR",
+    name: "Maria Santos",
+    role: "Founder, MediConnect",
+    comment: "From concept to App Store in 4 months. The team's technical depth and communication were exceptional. They truly understood our healthcare domain.",
+    avatar: "MS",
   },
   {
-    name: "Emily Chen",
-    role: "CTO, FinanceFlow",
-    comment: "Best cybersecurity partner we've ever worked with. Proactive, thorough, and incredibly responsive to our needs.",
-    avatar: "EC",
+    name: "Alex Thompson",
+    role: "VP Engineering, LogiChain",
+    comment: "Their cloud architecture handles our 10M daily transactions flawlessly. The migration from our legacy system was seamless. Best IT partner we've worked with.",
+    avatar: "AT",
   },
 ];
 
 const TestimonialsSection = () => (
-  <section className="section-padding bg-section-alt">
+  <section className="section-padding bg-dark-surface">
     <div className="container mx-auto">
       <div className="text-center max-w-2xl mx-auto mb-16">
-        <p className="text-gold font-semibold text-sm uppercase tracking-widest mb-3">Testimonials</p>
+        <p className="text-cyan font-mono text-sm uppercase tracking-widest mb-3">// Testimonials</p>
         <h2 className="text-3xl md:text-4xl font-bold text-foreground">
-          What Our Clients Say
+          Client <span className="gradient-text">Feedback</span>
         </h2>
       </div>
 
-      <div className="grid md:grid-cols-3 gap-8">
+      <div className="grid md:grid-cols-3 gap-6">
         {testimonials.map((t) => (
           <div
             key={t.name}
-            className="bg-card rounded-xl p-8 border border-border hover:shadow-lg transition-shadow"
+            className="bg-card rounded-xl p-8 border border-border card-hover relative"
           >
+            <Quote className="text-cyan/20 absolute top-6 right-6" size={32} />
             <div className="flex gap-1 mb-4">
               {[...Array(5)].map((_, i) => (
-                <Star key={i} size={16} className="fill-gold text-gold" />
+                <Star key={i} size={14} className="fill-cyan text-cyan" />
               ))}
             </div>
-            <p className="text-muted-foreground leading-relaxed mb-6 italic">"{t.comment}"</p>
+            <p className="text-muted-foreground leading-relaxed mb-6 text-sm">"{t.comment}"</p>
             <div className="flex items-center gap-3">
-              <div className="w-11 h-11 rounded-full bg-navy flex items-center justify-center text-primary-foreground font-semibold text-sm">
+              <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-cyan to-cyan-glow flex items-center justify-center text-primary-foreground font-semibold text-xs">
                 {t.avatar}
               </div>
               <div>

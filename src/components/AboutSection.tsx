@@ -1,52 +1,49 @@
-import { Target, Eye } from "lucide-react";
+import { Cpu, Users, Globe, Zap } from "lucide-react";
+
+const highlights = [
+  { icon: Cpu, value: "5+", label: "Years in IT Solutions" },
+  { icon: Users, value: "50+", label: "Team Members" },
+  { icon: Globe, value: "12", label: "Countries Served" },
+  { icon: Zap, value: "99.9%", label: "Uptime SLA" },
+];
 
 const AboutSection = () => (
   <section id="about" className="section-padding bg-background">
     <div className="container mx-auto">
-      <div className="grid md:grid-cols-2 gap-12 lg:gap-20 items-center">
+      <div className="grid lg:grid-cols-2 gap-16 items-center">
         <div>
-          <p className="text-gold font-semibold text-sm uppercase tracking-widest mb-3">About Us</p>
+          <p className="text-cyan font-mono text-sm uppercase tracking-widest mb-3">// About Us</p>
           <h2 className="text-3xl md:text-4xl font-bold text-foreground leading-tight mb-6">
-            Building the Future of Business Excellence
+            Engineering the Future of <span className="gradient-text">Technology</span>
           </h2>
-          <p className="text-muted-foreground leading-relaxed mb-8">
-            Since 2010, ApexCorp has been at the forefront of business innovation. We partner with
-            forward-thinking organizations to deliver strategies, technology, and talent that create
-            lasting competitive advantages. Our team of 200+ experts across 12 countries is committed
-            to your success.
+          <p className="text-muted-foreground leading-relaxed mb-6">
+            TechNova is a full-service IT company specializing in web development, mobile applications, 
+            cloud infrastructure, and artificial intelligence. Founded in 2019, we've grown from a small 
+            startup to a team of 50+ engineers, designers, and strategists.
           </p>
-
-          <div className="grid sm:grid-cols-2 gap-6">
-            <div className="flex gap-4">
-              <div className="flex-shrink-0 w-12 h-12 rounded-lg bg-gold/10 flex items-center justify-center">
-                <Target className="text-gold" size={22} />
-              </div>
-              <div>
-                <h3 className="font-semibold text-foreground mb-1">Our Mission</h3>
-                <p className="text-sm text-muted-foreground">Empower businesses with cutting-edge solutions and unparalleled expertise.</p>
-              </div>
-            </div>
-            <div className="flex gap-4">
-              <div className="flex-shrink-0 w-12 h-12 rounded-lg bg-gold/10 flex items-center justify-center">
-                <Eye className="text-gold" size={22} />
-              </div>
-              <div>
-                <h3 className="font-semibold text-foreground mb-1">Our Vision</h3>
-                <p className="text-sm text-muted-foreground">Be the world's most trusted partner for business transformation.</p>
-              </div>
-            </div>
-          </div>
+          <p className="text-muted-foreground leading-relaxed mb-8">
+            <strong className="text-foreground">Our Mission:</strong> To empower businesses through innovative 
+            technology solutions that are scalable, secure, and built for the future.
+          </p>
+          <p className="text-muted-foreground leading-relaxed">
+            <strong className="text-foreground">Our Vision:</strong> To be the most trusted technology partner 
+            for companies navigating digital transformation.
+          </p>
         </div>
 
-        <div className="relative">
-          <div className="aspect-[4/3] rounded-2xl bg-gradient-to-br from-navy to-navy-deep flex items-center justify-center overflow-hidden">
-            <div className="text-center p-8">
-              <p className="text-6xl md:text-7xl font-display font-bold text-gold">14+</p>
-              <p className="text-primary-foreground/70 mt-2 text-lg">Years of Excellence</p>
+        <div className="grid grid-cols-2 gap-4">
+          {highlights.map((h) => (
+            <div
+              key={h.label}
+              className="bg-card rounded-xl p-6 border border-border card-hover text-center"
+            >
+              <div className="w-12 h-12 rounded-lg bg-cyan/10 flex items-center justify-center mx-auto mb-4">
+                <h.icon className="text-cyan" size={22} />
+              </div>
+              <p className="text-3xl font-bold text-foreground mb-1">{h.value}</p>
+              <p className="text-muted-foreground text-sm">{h.label}</p>
             </div>
-          </div>
-          <div className="absolute -bottom-6 -left-6 w-32 h-32 rounded-xl bg-gold/20 -z-10" />
-          <div className="absolute -top-6 -right-6 w-24 h-24 rounded-xl bg-navy/10 -z-10" />
+          ))}
         </div>
       </div>
     </div>

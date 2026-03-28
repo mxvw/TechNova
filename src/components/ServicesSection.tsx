@@ -1,35 +1,36 @@
-import { BarChart3, Globe, Shield, Lightbulb, Users, TrendingUp } from "lucide-react";
+import { Code, Smartphone, Palette, Cloud, BrainCircuit, ShieldCheck } from "lucide-react";
 
 const services = [
-  { icon: BarChart3, title: "Business Analytics", description: "Transform raw data into actionable insights with our advanced analytics and reporting solutions." },
-  { icon: Globe, title: "Digital Strategy", description: "Navigate the digital landscape with comprehensive strategies tailored to your market and goals." },
-  { icon: Shield, title: "Cybersecurity", description: "Protect your assets with enterprise-grade security solutions and 24/7 threat monitoring." },
-  { icon: Lightbulb, title: "Innovation Lab", description: "Stay ahead of the curve with our R&D-driven approach to product and process innovation." },
-  { icon: Users, title: "Talent Solutions", description: "Build high-performing teams with our recruitment, training, and organizational design services." },
-  { icon: TrendingUp, title: "Growth Marketing", description: "Accelerate revenue with data-driven marketing strategies and conversion optimization." },
+  { icon: Code, title: "Web Development", description: "Custom web applications built with React, Next.js, and Node.js for maximum performance and scalability." },
+  { icon: Smartphone, title: "Mobile App Development", description: "Cross-platform mobile apps using React Native and Flutter that deliver native-like experiences." },
+  { icon: Palette, title: "UI/UX Design", description: "Research-driven design systems and interfaces that are beautiful, intuitive, and conversion-optimized." },
+  { icon: Cloud, title: "Cloud Solutions", description: "AWS, Azure, and GCP architecture, migration, and DevOps to keep your infrastructure reliable and cost-effective." },
+  { icon: BrainCircuit, title: "AI Integration", description: "Machine learning models, NLP, and intelligent automation integrated directly into your products and workflows." },
+  { icon: ShieldCheck, title: "Cybersecurity", description: "Comprehensive security audits, penetration testing, and compliance solutions to protect your digital assets." },
 ];
 
 const ServicesSection = () => (
-  <section id="services" className="section-padding bg-section-alt">
+  <section id="services" className="section-padding bg-dark-surface">
     <div className="container mx-auto">
       <div className="text-center max-w-2xl mx-auto mb-16">
-        <p className="text-gold font-semibold text-sm uppercase tracking-widest mb-3">Our Services</p>
+        <p className="text-cyan font-mono text-sm uppercase tracking-widest mb-3">// Services</p>
         <h2 className="text-3xl md:text-4xl font-bold text-foreground">
-          Solutions That Drive Results
+          What We <span className="gradient-text">Build</span>
         </h2>
       </div>
 
-      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
-        {services.map((service) => (
+      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {services.map((service, i) => (
           <div
             key={service.title}
-            className="group bg-card rounded-xl p-8 border border-border hover:border-gold/40 hover:shadow-xl transition-all duration-300"
+            className="group bg-card rounded-xl p-8 border border-border card-hover"
+            style={{ animationDelay: `${i * 0.1}s` }}
           >
-            <div className="w-14 h-14 rounded-lg bg-gold/10 flex items-center justify-center mb-6 group-hover:bg-gold/20 transition-colors">
-              <service.icon className="text-gold" size={26} />
+            <div className="w-14 h-14 rounded-xl bg-cyan/10 flex items-center justify-center mb-6 group-hover:bg-cyan/20 transition-colors">
+              <service.icon className="text-cyan" size={26} />
             </div>
             <h3 className="text-xl font-semibold text-foreground mb-3">{service.title}</h3>
-            <p className="text-muted-foreground leading-relaxed">{service.description}</p>
+            <p className="text-muted-foreground leading-relaxed text-sm">{service.description}</p>
           </div>
         ))}
       </div>

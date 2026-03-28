@@ -1,10 +1,11 @@
 import { useState, useEffect } from "react";
-import { Menu, X } from "lucide-react";
+import { Menu, X, Terminal } from "lucide-react";
 
 const navLinks = [
   { label: "Home", href: "#home" },
   { label: "About", href: "#about" },
   { label: "Services", href: "#services" },
+  { label: "Projects", href: "#projects" },
   { label: "Contact", href: "#contact" },
 ];
 
@@ -22,13 +23,16 @@ const Navbar = () => {
     <nav
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         scrolled
-          ? "bg-card/95 backdrop-blur-md shadow-lg border-b border-border"
+          ? "bg-background/90 backdrop-blur-xl border-b border-border"
           : "bg-transparent"
       }`}
     >
       <div className="container mx-auto flex items-center justify-between h-16 md:h-20">
-        <a href="#home" className={`font-display text-2xl font-bold tracking-tight transition-colors ${scrolled ? "text-foreground" : "text-primary-foreground"}`}>
-          Apex<span className="text-gold">Corp</span>
+        <a href="#home" className="flex items-center gap-2 group">
+          <Terminal className="text-cyan group-hover:text-cyan-glow transition-colors" size={24} />
+          <span className="font-display text-xl font-bold text-foreground tracking-tight">
+            Tech<span className="text-cyan">Nova</span>
+          </span>
         </a>
 
         {/* Desktop */}
@@ -37,9 +41,7 @@ const Navbar = () => {
             <li key={link.href}>
               <a
                 href={link.href}
-                className={`text-sm font-medium transition-colors hover:text-gold ${
-                  scrolled ? "text-foreground" : "text-primary-foreground/80"
-                }`}
+                className="text-sm font-medium text-muted-foreground hover:text-cyan transition-colors"
               >
                 {link.label}
               </a>
@@ -48,7 +50,7 @@ const Navbar = () => {
           <li>
             <a
               href="#contact"
-              className="inline-flex items-center px-5 py-2 rounded-md bg-gold text-accent-foreground text-sm font-semibold hover:bg-gold-light transition-colors"
+              className="inline-flex items-center px-5 py-2.5 rounded-lg bg-cyan text-primary-foreground text-sm font-semibold hover:bg-cyan-glow transition-colors box-glow"
             >
               Get Started
             </a>
@@ -58,7 +60,7 @@ const Navbar = () => {
         {/* Mobile toggle */}
         <button
           onClick={() => setMobileOpen(!mobileOpen)}
-          className={`md:hidden p-2 ${scrolled ? "text-foreground" : "text-primary-foreground"}`}
+          className="md:hidden p-2 text-foreground"
           aria-label="Toggle menu"
         >
           {mobileOpen ? <X size={24} /> : <Menu size={24} />}
@@ -68,23 +70,23 @@ const Navbar = () => {
       {/* Mobile menu */}
       {mobileOpen && (
         <div className="md:hidden bg-card border-t border-border animate-fade-in">
-          <ul className="flex flex-col p-4 gap-2">
+          <ul className="flex flex-col p-4 gap-1">
             {navLinks.map((link) => (
               <li key={link.href}>
                 <a
                   href={link.href}
                   onClick={() => setMobileOpen(false)}
-                  className="block py-3 px-4 text-foreground font-medium hover:bg-muted rounded-md transition-colors"
+                  className="block py-3 px-4 text-foreground font-medium hover:text-cyan hover:bg-secondary rounded-lg transition-colors"
                 >
                   {link.label}
                 </a>
               </li>
             ))}
-            <li>
+            <li className="mt-2">
               <a
                 href="#contact"
                 onClick={() => setMobileOpen(false)}
-                className="block py-3 px-4 bg-gold text-accent-foreground font-semibold rounded-md text-center"
+                className="block py-3 px-4 bg-cyan text-primary-foreground font-semibold rounded-lg text-center"
               >
                 Get Started
               </a>
